@@ -1,15 +1,18 @@
 #!/usr/bin/env swift
 // Renders the 1280x640 picture GitHub shows when the repository is shared (Settings > General >
-// Social preview), and, with --header, the home page's 1200x514 header image. Opaque, no alpha.
+// Social preview), with --header, the home page's 1200x514 header image, and, with --app-store, the
+// same header at 3840x1646 for the App Store product page's Header asset. Opaque, no alpha.
 // Both draw the site's dark background, the icon, "Etunim" in Avenir Next Bold, and "Keep your count."
 // in Avenir Next Regular in the dark accent, with faint rings either side in the colors of the app's
 // Seconds, Reps and Sets rings (dark appearance).
-// Usage: swift scripts/make-social-preview.swift <icon-1024.png> <output.png> [--header] [--guides]
+// Usage: swift scripts/make-social-preview.swift <icon-1024.png> <output.png> [--header | --app-store] [--guides]
 //   swift scripts/make-social-preview.swift images/etunim_icon.png social-preview.png
 //   swift scripts/make-social-preview.swift images/etunim_icon.png screenshots/web/header/header-1200x514.png --header
+//   swift scripts/make-social-preview.swift images/etunim_icon.png ~/Downloads/app-store-header-3840x1646.png --app-store
 // <icon-1024.png> is the app icon exported at 1024x1024 from Icon Composer (images/etunim_icon.png).
 // --guides draws the 40 px border GitHub may crop (for checking only; never upload that one).
-// The social preview is uploaded in GitHub's web UI and is not committed.
+// The social preview is uploaded in GitHub's web UI, and the App Store header in App Store Connect;
+// neither is committed.
 // Needs macOS (Core Text and the system's Avenir Next).
 import CoreGraphics
 import CoreText
@@ -19,14 +22,15 @@ import UniformTypeIdentifiers
 
 let args = Array(CommandLine.arguments.dropFirst())
 let paths = args.filter { !$0.hasPrefix("--") }
-guard paths.count == 2, args.allSatisfy({ !$0.hasPrefix("--") || $0 == "--guides" || $0 == "--header" }) else {
-    FileHandle.standardError.write(Data("Usage: make-social-preview.swift <icon-1024.png> <output.png> [--header] [--guides]\n".utf8))
+guard paths.count == 2, args.allSatisfy({ !$0.hasPrefix("--") || ["--guides", "--header", "--app-store"].contains($0) }) else {
+    FileHandle.standardError.write(Data("Usage: make-social-preview.swift <icon-1024.png> <output.png> [--header | --app-store] [--guides]\n".utf8))
     exit(2)
 }
 let iconURL = URL(fileURLWithPath: paths[0])
 let outURL = URL(fileURLWithPath: paths[1])
 let guides = args.contains("--guides")
-let header = args.contains("--header")
+let appStore = args.contains("--app-store")
+let header = appStore || args.contains("--header")
 
 guard let iconSource = CGImageSourceCreateWithURL(iconURL as CFURL, nil),
       let icon = CGImageSourceCreateImageAtIndex(iconSource, 0, nil) else {
@@ -38,7 +42,7 @@ guard icon.width == 1024, icon.height == 1024 else {
     exit(1)
 }
 
-let (width, height) = header ? (1200, 514) : (1280, 640)
+let (width, height) = appStore ? (3840, 1646) : header ? (1200, 514) : (1280, 640)
 let name = "Etunim"
 let phrase = "Keep your count."
 let sRGB = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -101,10 +105,10 @@ guard let ctx = CGContext(
 let w = CGFloat(width), h = CGFloat(height)
 
 // GitHub may crop about 40 px at each edge; the key art stays well inside that. The header's box keeps
-// the social preview's proportions of art to height.
+// the social preview's proportions of art to height, and scales with the header's width.
 let crop = CGRect(x: 40, y: 40, width: w - 80, height: h - 80)
 let box = header
-    ? CGRect(x: 110, y: h * 150 / 640, width: w - 220, height: h * 340 / 640)
+    ? CGRect(x: w * 110 / 1200, y: h * 150 / 640, width: w - w * 220 / 1200, height: h * 340 / 640)
     : CGRect(x: 120, y: 150, width: w - 240, height: h - 300)
 
 // Background, with a soft glow behind the key art.
