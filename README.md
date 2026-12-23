@@ -5,10 +5,11 @@ Etunim is an interval timer for iPhone and Apple Watch: set how long each rep la
 ## Get started
 
 - [Website](https://dan-snelson.github.io/etunim-app/) — what Etunim does and its features
+- [Join the beta on TestFlight](https://dan-snelson.github.io/etunim-app/testflight.html) — requirements, how to join, and feedback
 - [Support](https://dan-snelson.github.io/etunim-app/support.html) — help and contact
 - [Privacy](https://dan-snelson.github.io/etunim-app/privacy.html) — what happens to your data
 
-Coming soon to iPhone and Apple Watch.
+Available now as a beta for iPhone and Apple Watch, through Apple's TestFlight.
 
 ## Community and help
 
