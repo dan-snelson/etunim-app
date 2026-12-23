@@ -1,26 +1,26 @@
 #!/bin/zsh
 # Makes the smaller copies of the store screenshots that the pages load, as Lungan's site does.
-# Reads   screenshots/iphone/<name>.png   (store captures, 1206x2622)
-# Writes  screenshots/web/iphone/<name>.png
-# Sizes   iPhone 460x1000 (plans/site-plan.md, Phase 3).
-# Apple Watch and the header are added here when the etunim repository has scripts that make them.
+# Reads   screenshots/<platform>/<name>.png   (store captures: iPhone 1206x2622, Apple Watch 416x496)
+# Writes  screenshots/web/<platform>/<name>.png
+# Sizes   iPhone 460x1000; Apple Watch at the size of its captures, 416x496 (plans/site-plan.md, Phase 3).
+# The header is added here when the etunim repository has a script that makes it.
 # It never changes the store PNGs. Every copy is made and checked in a temporary folder first, and the
 # copies go into screenshots/web/ only when all of them pass, so a failed run leaves screenshots/web/ as it was.
-# Usage: scripts/make-web-screenshots.sh [iphone]   (no argument: all)
+# Usage: scripts/make-web-screenshots.sh [iphone] [watch]   (no argument: all)
 # Needs macOS (sips).
 set -euo pipefail
 
-usage() { echo "Usage: ${ZSH_ARGZERO} [iphone]" >&2; exit 2; }
+usage() { echo "Usage: ${ZSH_ARGZERO} [iphone] [watch]" >&2; exit 2; }
 
 platforms=()
 while (( $# )); do
   case "$1" in
-    iphone) (( ${platforms[(Ie)$1]} )) || platforms+=("$1"); shift ;;
+    iphone|watch) (( ${platforms[(Ie)$1]} )) || platforms+=("$1"); shift ;;
     -h|--help) usage ;;
-    *) echo "Unknown argument: $1 (supported: iphone)" >&2; exit 2 ;;
+    *) echo "Unknown argument: $1 (supported: iphone, watch)" >&2; exit 2 ;;
   esac
 done
-(( ${#platforms} )) || platforms=(iphone)
+(( ${#platforms} )) || platforms=(iphone watch)
 
 command -v sips > /dev/null || { echo "sips is required (macOS)." >&2; exit 1; }
 
@@ -32,16 +32,19 @@ SHOTS="$SITE/screenshots"
 names_for() {
   case "$1" in
     iphone) print -r -- 01-main 02-running 03-rest 04-presets 05-complete 06-main-dark ;;
+    watch)  print -r -- 01-ready 02-running 03-recovery 04-complete ;;
   esac
 }
 sources_for() {
   case "$1" in
     iphone) print -r -- 1206x2622 ;;
+    watch)  print -r -- 416x496 ;;
   esac
 }
 web_size_for() {
   case "$1" in
     iphone) print -r -- 460x1000 ;;
+    watch)  print -r -- 416x496 ;;
   esac
 }
 
@@ -72,9 +75,14 @@ for platform in $platforms; do
       continue
     fi
     dest="$TMP/$platform/$name.png"
-    # -z takes height, then width. The sources have the web size's shape, so this only scales
-    # (460x1000 is the nearest whole pixels to it).
-    sips -z "$web_h" "$web_w" "$src" --out "$dest" > /dev/null
+    if [[ "$size" == "$web" ]]; then
+      # Already the web size (the Watch captures): copied as is, so the bytes match the capture.
+      cp "$src" "$dest"
+    else
+      # -z takes height, then width. The sources have the web size's shape, so this only scales
+      # (460x1000 is the nearest whole pixels to it).
+      sips -z "$web_h" "$web_w" "$src" --out "$dest" > /dev/null
+    fi
     got="$(pixel_size "$dest")"
     if [[ "$got" != "$web" ]]; then
       echo "  web/$platform/$name.png came out $got, expected $web" >&2
