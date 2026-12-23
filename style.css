@@ -8,6 +8,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none}
 .brand img{width:32px;height:32px;border-radius:7px}
 nav a{margin-left:1rem}
+nav a:first-child{margin-left:0}
 .brand{margin-right:auto}
 .langs{font-size:.9rem}
 .langs a{margin-left:.6rem;text-decoration:none}
@@ -35,9 +36,14 @@ h3{font-size:1.1rem;margin:1.5rem 0 .5rem}
 .phones figure{margin:0}
 .phones img{max-width:14rem;margin:0 auto}
 @media (min-width:600px){.phones{grid-template-columns:repeat(4,1fr)}}
+.phones.fit{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phones.fit img{max-width:100%}
+@media (min-width:600px){.phones.fit{grid-template-columns:repeat(4,minmax(0,1fr))}}
 details.platform{margin:1rem 0}
 details.platform>summary{cursor:pointer;font-weight:600;font-size:1.15rem;padding:.4rem 0}
 details.platform[open]>summary{margin-bottom:.75rem}
+.button{display:inline-block;padding:.6rem 1.25rem;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
+.button:hover,.button:focus-visible{text-decoration:underline}
 .app-store{margin:1.25rem 0}
 .app-store img{display:inline-block;height:48px;width:auto;border:0;border-radius:0;box-shadow:none}
 figure img.zoomable{cursor:zoom-in}
