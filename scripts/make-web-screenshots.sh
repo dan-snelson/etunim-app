@@ -31,7 +31,7 @@ SHOTS="$SITE/screenshots"
 # as width x height.
 names_for() {
   case "$1" in
-    iphone) print -r -- 01-main 02-running 03-rest 04-presets 05-complete 06-main-dark ;;
+    iphone) print -r -- 01-main 02-running 03-rest 04-presets 05-complete 06-main-dark 07-duration-off ;;
     watch)  print -r -- 01-ready 02-running 03-recovery 04-complete ;;
   esac
 }
