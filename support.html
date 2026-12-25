@@ -37,8 +37,8 @@
 <li>Spin the wheel to a value. It applies at once.</li>
 <li>Tap outside the wheel to close it.</li>
 </ol>
-<p>Duration is how long each rep lasts, from 1 to 60 seconds, or 5, 10, 15, 20, 25, or 30 minutes. Reps and Sets are each 1 to 99. The values are locked while a session runs or is paused.</p>
-<p>Set Recovery and Rep Recovery are in Settings. Set Recovery runs between sets and is on by default at 1:00. Rep Recovery runs between the reps of a set and is off by default. Changes apply to the next session; a running session keeps the plan it started with.</p>
+<p>Duration is how long each rep lasts, from 1 to 60 seconds, or 5, 10, 15, 20, 25, or 30 minutes. Choose Off, above 0:01, to do reps <a href="#reps-at-your-own-pace">at your own pace</a>. Reps and Sets are each 1 to 99. The values are locked while a session runs or is paused.</p>
+<p>Set Recovery and Rep Recovery are in Settings. Set Recovery runs between sets and is on by default at 1:00. Rep Recovery runs between the reps of a set and is off by default. Changes apply to the next session; a running session keeps the plan it started with. If the loaded preset sets its own recovery, Settings shows that one. Changing it there does not change the saved preset.</p>
 
 <h2 id="during-a-session">During a session <a class="anchor" href="#during-a-session" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -48,19 +48,28 @@
 <li>When a session is complete, tap Play to run the same plan again, or Done to return to the pickers.</li>
 </ul>
 
+<h2 id="reps-at-your-own-pace">Reps at your own pace <a class="anchor" href="#reps-at-your-own-pace" aria-label="Link to this section">#</a></h2>
+<p>With Duration off, a set has no countdown. The center shows your target, such as 10 Reps, and the outer ring is gray. The middle ring sets a pace you can follow or ignore: it empties over a minute, one step for each rep, then starts again.</p>
+<ul>
+<li>Tap <strong>Set Done</strong> to end the set. Set Recovery runs if it is on, then the next set starts. After the last set, the session is complete.</li>
+<li>Rep Recovery does not run, and no ticks play during a set.</li>
+<li>While iPhone is locked, only the end of each Set Recovery is announced, because Etunim does not know when a set will end.</li>
+</ul>
+
 <h2 id="presets-and-quick-favorites">Presets and Quick Favorites <a class="anchor" href="#presets-and-quick-favorites" aria-label="Link to this section">#</a></h2>
 <p>Set Duration, Reps, and Sets, then tap Save at the top of the main screen. Give the preset a name, choose its Set Recovery and Rep Recovery, and tap the checkmark. Tap Presets to see the list, where you can edit, delete, or star a preset.</p>
-<p>Starred presets appear as Quick Favorites under the controls. Tap one to load it and start at once. Tap Undo before the first rep ends to stop and get your previous values back.</p>
+<p>Starred presets appear as Quick Favorites under the controls. Tap one to load it and start at once. Tap Undo before the first rep ends to stop and get your previous values back. With Duration off, you have until the first Set Done.</p>
 
 <h2 id="no-sound">No sound? <a class="anchor" href="#no-sound" aria-label="Link to this section">#</a></h2>
 <p>Etunim follows the Silent switch, so in Silent mode it plays no sounds, and haptics still play. While iPhone is locked, cues come as notifications, so their sounds also follow your notification and Focus settings. Check that each event has a sound in Settings, under Sounds &amp; Haptics.</p>
 
 <h2 id="alerts-stop-on-a-long-locked-session">Alerts stop on a long locked session <a class="anchor" href="#alerts-stop-on-a-long-locked-session" aria-label="Link to this section">#</a></h2>
 <p>iOS limits how many notifications can wait at once, so with short reps they run out sooner. When more are left, the last alert offers <strong>Keep going</strong>: tap it to schedule more without unlocking, or open Etunim. The timer itself stays correct either way.</p>
-<p>Allow notifications for Etunim so alerts can arrive. Settings shows whether they are allowed.</p>
+<p>Before your first session, Etunim asks for notifications and Health access. Allow notifications so alerts can arrive. Settings shows whether they are allowed.</p>
 
 <h2 id="apple-watch">Apple Watch <a class="anchor" href="#apple-watch" aria-label="Link to this section">#</a></h2>
-<p>Set up timers on iPhone. Open Etunim on iPhone once first, so the Watch has a timer to show. After that, the Watch can start the last timer it received even when iPhone is not nearby. Start, Pause, Resume, and Stop work from either device.</p>
+<p>Set up timers on iPhone. Open Etunim on iPhone once first, so the Watch has a timer to show. After that, the Watch can start the last timer it received even when iPhone is not nearby. Start, Pause, Resume, Stop, and Set Done work from either device. On the Watch, Stop is at the bottom left, Pause or Resume at the bottom right, and Start, Set Done, or Done in the center.</p>
+<p>Keep Etunim up to date on both devices. If only one has version 1.1, they do not sync fully until you update the other.</p>
 
 <h2 id="apple-health">Apple Health <a class="anchor" href="#apple-health" aria-label="Link to this section">#</a></h2>
 <p>Each finished session is saved to Apple Health as a workout, with its pauses, sets, and recoveries. With Apple Watch, the workout includes heart rate and calories. A session stopped before 60 seconds is not saved.</p>
