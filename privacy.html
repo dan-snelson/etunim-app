@@ -14,7 +14,7 @@
 </header>
 <main>
 <h1 id="privacy">Privacy <a class="anchor" href="#privacy" aria-label="Link to this section">#</a></h1>
-<p>Last updated: 25 December 2026</p>
+<p>Last updated: 27 December 2026</p>
 
 <h2 id="who-we-are">Who we are <a class="anchor" href="#who-we-are" aria-label="Link to this section">#</a></h2>
 <p>Etunim is made by Dan K. Snelson. For privacy questions, email <a href="mailto:support@snelson.us">support@snelson.us</a>.</p>
@@ -23,8 +23,9 @@
 <ul>
 <li>There are no accounts to create, and there is no tracking and no advertising.</li>
 <li>Your Apple Health data is written to Apple Health on your devices. It is never sent to the developer or to analytics.</li>
-<li>Etunim on iPhone sends anonymous usage counts by default. You can turn this off in Settings.</li>
-<li>Apart from those usage counts, Etunim makes no network connections of its own. Etunim on Apple Watch and the Live Activity send nothing.</li>
+<li>Where the system says an age rule applies, Etunim on iPhone asks for your <a href="#age-range">age range</a>. It is never saved or sent to anyone.</li>
+<li>Etunim on iPhone sends anonymous usage counts by default, but only if no age rule applies or your age range is 18 or over. You can turn this off in Settings.</li>
+<li>Apart from those usage counts, Etunim makes no network connections of its own. The age range request is Apple&rsquo;s system service and may contact Apple. Etunim on Apple Watch and the Live Activity send nothing.</li>
 </ul>
 
 <h2 id="apple-health-what-is-saved">Apple Health: what is saved <a class="anchor" href="#apple-health-what-is-saved" aria-label="Link to this section">#</a></h2>
@@ -70,8 +71,21 @@
 <h2 id="on-your-device">On your device <a class="anchor" href="#on-your-device" aria-label="Link to this section">#</a></h2>
 <p>Presets and settings stay on your device and are removed when you delete Etunim. Workouts already saved stay in Apple Health.</p>
 
+<h2 id="age-range">Age range <a class="anchor" href="#age-range" aria-label="Link to this section">#</a></h2>
+<p>Starting with version 1.2, Etunim on iPhone asks Apple&rsquo;s system for your age range, but only where the system says an age rule applies. It asks once each time the app is launched. The system may ask whether you want to share your age range, and decides how often that sheet appears. The request is Apple&rsquo;s system service and may contact Apple. Etunim on Apple Watch and the Live Activity do not ask.</p>
+<p>Etunim asks with age limits of 13, 16, and 18. It receives only a range, such as 13 to 15, or 18 and over. It never receives your birth date. Some regions may use different age limits.</p>
+<p>The answer changes one thing: whether <a href="#usage-data">usage data</a> is sent.</p>
+<ul>
+<li>Usage data is off at each launch until the system answers.</li>
+<li>It is sent only if no age rule applies or your range is 18 or over, and Share Anonymous Usage Data is on in Settings.</li>
+<li>If your range is under 18, you decline to share it, there is an error, or there is no answer, usage data is off.</li>
+</ul>
+<p>While usage data is off for this reason, the switch under Privacy in Settings shows off and cannot be changed, with the words &ldquo;Usage data is off on this iPhone.&rdquo; Your saved choice is not changed.</p>
+<p>Etunim keeps the range in memory only while the app is running. It does not save it, sync it to Apple Watch, write it to logs, include it in usage data, or send it to the developer or anyone else.</p>
+<p>The timer, presets, saving to Apple Health, the Live Activity, and the Apple Watch app work the same whatever the answer.</p>
+
 <h2 id="usage-data">Usage Data <a class="anchor" href="#usage-data" aria-label="Link to this section">#</a></h2>
-<p>Etunim on iPhone sends anonymous usage counts through <a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a>, a privacy-focused analytics service that processes this data on our behalf. This is <strong>on</strong> by default. Etunim on Apple Watch and the Live Activity send nothing.</p>
+<p>Etunim on iPhone sends anonymous usage counts through <a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a>, a privacy-focused analytics service that processes this data on our behalf. This is <strong>on</strong> by default, subject to your <a href="#age-range">age range</a>: starting with version 1.2, usage data is sent only if no age rule applies or your range is 18 or over. Etunim on Apple Watch and the Live Activity send nothing.</p>
 <p><strong>What is sent:</strong></p>
 <ul>
 <li>Sessions started, completed, and stopped, each with its Duration (Off or a range), and its Reps and Sets as ranges (for example, 11&ndash;30 seconds, or 6&ndash;10 reps), whether Set Recovery and Rep Recovery are on, and whether it was started or stopped on iPhone, Apple Watch, or the Live Activity. For a stopped session, how far it got, in quarters.</li>
